@@ -1,0 +1,29 @@
+/* ─── LOCATION MODAL LOGIC ─── */
+const modal = document.getElementById('modal');
+const locInput = document.getElementById('loc-input');
+const locDisp = document.getElementById('loc-display');
+
+// Initialize
+const savedLoc = localStorage.getItem('nearby_loc');
+if (savedLoc) locDisp.textContent = savedLoc;
+
+function openModal() { modal.classList.add('open'); }
+function closeModal() { modal.classList.remove('open'); }
+
+function setLocation() {
+  const val = locInput.value.trim();
+  if (!val) return;
+  localStorage.setItem('nearby_loc', val);
+  locDisp.textContent = val;
+  closeModal();
+}
+
+// Ensure elements exist before adding listeners
+if (locInput) {
+  locInput.addEventListener('keydown', e => { if (e.key === 'Enter') setLocation(); });
+}
+
+// Expose to HTML
+window.openModal = openModal;
+window.closeModal = closeModal;
+window.setLocation = setLocation;
